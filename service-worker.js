@@ -1,4 +1,4 @@
-const CACHE_NAME = "tienda-pwa-v2";
+const CACHE_NAME = "dolca-minimal-v6";
 const APP_FILES = [
 	"index.html",
 	"productos.html",
@@ -10,6 +10,7 @@ const APP_FILES = [
 	"assets/logo.svg",
 	"css/style.css",
 	"css/responsive.css",
+	"css/minimal.css",
 	"css/cart.css",
 	"css/admin.css",
 	"js/main.js",

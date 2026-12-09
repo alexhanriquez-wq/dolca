@@ -2,7 +2,7 @@
 
 Plantilla para crear la página web de un comercio que se actualiza desde **Pymes Lite** (menú **Tienda web**).
 
-- **Diseño y textos:** identidad de Dolca (heladería de barrio, tonos crema y chocolate).
+- **Diseño y textos:** variante minimalista de Dolca, con tipografía gruesa, fondo fucsia oscuro y tonos rosas coordinados. Incluye tarjetas redondeadas, microanimaciones y una animación al agregar productos al carrito.
 - **Lógica:** la de la web de referencia de Pymes (`pymes/JS`), que entiende todo lo que publica Pymes Lite.
 - **Identidad:** Dolca, heladería de barrio.
 
@@ -18,6 +18,8 @@ Los tres archivos van juntos en la misma carpeta (la raíz del sitio):
 
 Pymes Lite conserva los campos que no conoce, así que se puede agregar información extra a esos archivos sin que se pierda.
 
+Los archivos JSON incluidos en esta copia son una instantánea del sitio publicado al momento de crearla. Para mantener esta versión actualizada, conectá Pymes Lite al repositorio de esta variante y volvé a publicar el catálogo y los datos de contacto.
+
 ## Crear la página de un comercio nuevo
 
 1. Copiá esta carpeta completa con el nombre del comercio (por ejemplo `PAGINAS/AlmacenDonPedro`).
@@ -30,7 +32,7 @@ Pymes Lite conserva los campos que no conoce, así que se puede agregar informac
    - `service-worker.js` → cambiá `CACHE_NAME` (por ejemplo `almacen-don-pedro-v1`) y subí el número cada vez que cambies archivos del sitio.
 3. Subí la carpeta a un repositorio nuevo de GitHub y activá GitHub Pages (Settings → Pages → rama `main`, carpeta raíz).
 4. Armá el archivo de conexión con el **Configurador web** (`ConfiguradorWebPymes.exe`): el repositorio, la rama, el archivo `productos.json` (raíz), el token y Cloudinary. Exportalo y en la PC del negocio importalo en Pymes Lite (Ajustes → Importar configuración de la página web).
-5. Desde Pymes Lite: cargá **Contacto y horarios** (incluido el WhatsApp de pedidos) y **Publicá** el catálogo. Los productos, el contacto y los pedidos de ejemplo de esta base se reemplazan solos.
+5. Desde Pymes Lite: cargá **Contacto y horarios** (incluido el WhatsApp de pedidos) y **Publicá** el catálogo. Para quitar productos de muestra que ya estén publicados, despublicalos o eliminalos antes de volver a publicar.
 
 Mientras `pedidos.json` no tenga un teléfono válido, el carrito avisa que no puede enviar el pedido.
 

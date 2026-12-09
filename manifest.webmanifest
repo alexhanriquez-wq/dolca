@@ -1,14 +1,14 @@
 {
 	"id": "./",
-	"name": "Dolca Heladería",
+	"name": "Dolca Minimalista",
 	"short_name": "Dolca",
-	"description": "Elegí tus sabores favoritos en Dolca.",
+	"description": "Catálogo y pedidos de Dolca.",
 	"lang": "es-AR",
 	"start_url": "./index.html",
 	"scope": "./",
 	"display": "standalone",
-	"background_color": "#f4ede2",
-	"theme_color": "#4a2d24",
+	"background_color": "#2b0824",
+	"theme_color": "#350928",
 	"icons": [
 		{
 			"src": "./assets/logo.svg",

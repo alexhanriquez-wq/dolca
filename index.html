@@ -4,7 +4,7 @@
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<meta name="description" content="Dolca, heladería de barrio. Encontrá sabores para disfrutar y compartir.">
-	<meta name="theme-color" content="#4a2d24">
+	<meta name="theme-color" content="#350928">
 	<title>Dolca | Heladería</title>
 	<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
 	<link rel="manifest" href="manifest.webmanifest">
@@ -12,6 +12,7 @@
 	<meta name="apple-mobile-web-app-status-bar-style" content="default">
 	<link rel="stylesheet" href="css/style.css">
 	<link rel="stylesheet" href="css/responsive.css">
+	<link rel="stylesheet" href="css/minimal.css">
 	<script type="module" src="js/main.js"></script>
 	<script type="module" src="js/contact.js"></script>
 	<script type="module" src="js/pwa.js"></script>
@@ -58,11 +59,11 @@
 			<div class="hero-shade" aria-hidden="true"></div>
 			<div class="hero-content wrap">
 				<p class="eyebrow hero-eyebrow"><span></span> UN GUSTO PARA CADA MOMENTO</p>
-				<h1 id="hero-title">Tu próximo sabor favorito está acá.</h1>
-				<p class="hero-description">Descubrí algo rico para disfrutar, compartir o darte ese gustito que tanto esperabas.</p>
+				<h1 id="hero-title">Elegí algo rico.</h1>
+				<p class="hero-description">Buscá tus favoritos y armá tu pedido en unos minutos.</p>
 				<div class="hero-actions">
-					<a class="button button-lime" href="productos.html">Elegí tu sabor <span aria-hidden="true">↘</span></a>
-					<a class="hero-text-link" href="ofertas.html">Ver promociones <span aria-hidden="true">→</span></a>
+					<a class="button button-lime" href="#destacados">Ver productos <span aria-hidden="true">↓</span></a>
+					<a class="hero-text-link" href="ofertas.html">Promociones <span aria-hidden="true">→</span></a>
 				</div>
 				<p class="hero-note">Precios y disponibilidad sujetos a confirmación</p>
 			</div>
@@ -82,8 +83,8 @@
 		<section class="categories-section section-pad" aria-labelledby="categories-title">
 			<div class="wrap">
 				<div class="section-heading category-heading">
-					<div><p class="eyebrow">DESCUBRÍ DOLCA</p><h2 id="categories-title">Encontrá tu favorito</h2></div>
-					<p>Recorré nuestros sabores y elegí algo rico para hoy.</p>
+					<div><p class="eyebrow">CATÁLOGO</p><h2 id="categories-title">Categorías</h2></div>
+					<p>Filtrá por tipo de producto.</p>
 				</div>
 				<div class="category-list" data-all-label="Todo" role="group" aria-label="Filtrar productos por categoría"></div>
 			</div>
@@ -93,8 +94,8 @@
 			<div class="wrap">
 				<p class="catalog-source-notice" data-catalog-source data-state="loading" role="status" aria-live="polite">Cargando el catálogo local…</p>
 				<div class="section-heading products-heading">
-					<div><p class="eyebrow">LOS MÁS ELEGIDOS</p><h2 id="products-title">Favoritos de Dolca</h2></div>
-					<a class="underlined-link" href="productos.html">Ver todos los productos <span aria-hidden="true">→</span></a>
+					<div><p class="eyebrow">DOLCA</p><h2 id="products-title">Productos</h2></div>
+					<a class="underlined-link" href="productos.html">Ver catálogo <span aria-hidden="true">→</span></a>
 				</div>
 				<p class="demo-notice"><span aria-hidden="true">ⓘ</span> Precios y disponibilidad sujetos a confirmación con Dolca.</p>
 				<p class="results-message" data-results-message aria-live="polite"></p>

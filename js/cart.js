@@ -42,7 +42,54 @@ export function updateCartCount() {
 	const link = document.querySelector(".cart-link");
 	if (badge) badge.textContent = String(count);
 	if (link) link.setAttribute("aria-label", `Ir al carrito, ${count} artículos`);
+	if (badge && count > 0) {
+		badge.classList.remove("is-popping");
+		requestAnimationFrame(() => badge.classList.add("is-popping"));
+	}
 	return count;
+}
+
+function animateProductToCart(button) {
+	const cartLink = document.querySelector(".cart-link");
+	const media = button.closest(".product-card")?.querySelector(".product-media");
+	const image = media?.querySelector("img");
+	if (!cartLink || !media || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+	const start = media.getBoundingClientRect();
+	const end = cartLink.getBoundingClientRect();
+	const flyer = document.createElement("span");
+	flyer.className = "fly-to-cart";
+	flyer.setAttribute("aria-hidden", "true");
+	if (image?.src) {
+		const copy = document.createElement("img");
+		copy.src = image.currentSrc || image.src;
+		copy.alt = "";
+		flyer.append(copy);
+	} else {
+		flyer.classList.add("is-fallback");
+		flyer.textContent = "🍦";
+	}
+	flyer.style.left = `${start.left + start.width / 2 - 32}px`;
+	flyer.style.top = `${start.top + start.height / 2 - 32}px`;
+	document.body.append(flyer);
+
+	const x = end.left + end.width / 2 - start.left - start.width / 2;
+	const y = end.top + end.height / 2 - start.top - start.height / 2;
+	const animation = flyer.animate([
+		{ transform: "translate(0, 0) scale(1) rotate(0deg)", opacity: 1 },
+		{ transform: `translate(${x * 0.72}px, ${y * 0.72}px) scale(.58) rotate(10deg)`, opacity: 1, offset: .72 },
+		{ transform: `translate(${x}px, ${y}px) scale(.2) rotate(18deg)`, opacity: .15 }
+	], { duration: 620, easing: "cubic-bezier(.22,.75,.3,1)" });
+	animation.finished.then(() => flyer.remove(), () => flyer.remove());
+	cartLink.classList.remove("is-bumping");
+	requestAnimationFrame(() => cartLink.classList.add("is-bumping"));
+	button.classList.add("is-added");
+	const card = button.closest(".product-card");
+	card?.classList.add("is-adding");
+	window.setTimeout(() => {
+		button.classList.remove("is-added");
+		card?.classList.remove("is-adding");
+	}, 700);
 }
 
 export function addToCart(productId, { unitPrice, promotional = false, product: productSnapshot } = {}) {
@@ -187,70 +234,20 @@ function priceTypeOf(item) {
 	return "minorista";
 }
 
-function buildOrder(cart) {
-	const now = new Date();
-	const pad = (value) => String(value).padStart(2, "0");
-	const random = Array.from(crypto.getRandomValues(new Uint8Array(3)), (byte) => byte.toString(16).padStart(2, "0")).join("").toUpperCase();
-	const date = `${now.getFullYear()}${pad(now.getMonth() + 1)}${pad(now.getDate())}`;
-	const items = cart.map((item) => ({
-		codigo_barras: item.barcode || item.id,
-		nombre: item.name,
-		presentacion: item.presentation || "",
-		cantidad: item.quantity,
-		precio_unitario: item.unitPrice,
-		tipo_precio: priceTypeOf(item),
-		subtotal: item.unitPrice * item.quantity
-	}));
-	return {
-		tipo: "orden_de_compra",
-		version: 1,
-		id: `PED-${date}-${pad(now.getHours())}${pad(now.getMinutes())}-${random}`,
-		negocio: BUSINESS_NAME,
-		fecha: now.toISOString(),
-		cliente: { nombre: "", telefono: "", direccion: "", documento: "", nota: "" },
-		items,
-		total: items.reduce((sum, item) => sum + item.subtotal, 0),
-		moneda: "ARS"
-	};
-}
-
-function buildOrderMessage(order, code) {
-	const lines = order.items.map((item) => {
-		const kind = item.tipo_precio === "minorista" ? "" : ` (${item.tipo_precio})`;
-		return `• ${item.nombre} x${item.cantidad} — ${formatCurrency(item.subtotal)}${kind}`;
+function buildOrderMessage(cart) {
+	const lines = cart.map((item) => {
+		const kind = priceTypeOf(item) === "minorista" ? "" : ` (${priceTypeOf(item)})`;
+		return `• ${item.name} x${item.quantity} — ${formatCurrency(item.unitPrice * item.quantity)}${kind}`;
 	});
+	const total = cart.reduce((sum, item) => sum + item.unitPrice * item.quantity, 0);
 	return [
-		`Hola, quiero hacer este pedido (N° ${order.id}):`,
+		"Hola, quiero hacer este pedido:",
 		"",
 		...lines,
 		"",
-		`Total estimado: ${formatCurrency(order.total)}`,
-		"Precios y disponibilidad sujetos a confirmación.",
-		"",
-		"Código de la orden (no lo borres):",
-		code
+		`Total estimado: ${formatCurrency(total)}`,
+		"Precios y disponibilidad sujetos a confirmación."
 	].join("\n");
-}
-
-/** Orden comprimida en una sola línea de texto (la pueden importar las apps de administración de pedidos). */
-async function encodeOrder(order) {
-	const bytes = new TextEncoder().encode(JSON.stringify(order));
-	if (typeof CompressionStream === "function") {
-		try {
-			const stream = new Blob([bytes]).stream().pipeThrough(new CompressionStream("deflate-raw"));
-			const compressed = new Uint8Array(await new Response(stream).arrayBuffer());
-			return `JSPEDIDO1:${toBase64Url(compressed)}`;
-		} catch {
-			// Si falla la compresión se envía sin comprimir.
-		}
-	}
-	return `JSPEDIDO0:${toBase64Url(bytes)}`;
-}
-
-function toBase64Url(bytes) {
-	let binary = "";
-	for (let i = 0; i < bytes.length; i += 0x8000) binary += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
-	return btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 }
 
 export function initCartPage() {
@@ -294,15 +291,12 @@ export function initCartPage() {
 		clearCart();
 		refresh();
 	});
-	whatsappButton?.addEventListener("click", async () => {
+	whatsappButton?.addEventListener("click", () => {
 		if (!orderPhone) return;
 		const cart = readCart();
 		if (cart.length === 0) return;
-		// Se abre la pestaña antes de esperar la compresión para que el navegador no la bloquee.
 		const tab = window.open("about:blank", "_blank");
-		const order = buildOrder(cart);
-		const code = await encodeOrder(order);
-		const url = `https://wa.me/${orderPhone}?text=${encodeURIComponent(buildOrderMessage(order, code))}`;
+		const url = `https://wa.me/${orderPhone}?text=${encodeURIComponent(buildOrderMessage(cart))}`;
 		if (tab) {
 			tab.opener = null;
 			tab.location.href = url;
@@ -310,7 +304,7 @@ export function initCartPage() {
 			window.location.href = url;
 		}
 		if (orderContactStatus) {
-			orderContactStatus.textContent = `Pedido ${order.id} preparado. Para que llegue, tocá «Enviar» en WhatsApp sin borrar el código de la orden.`;
+			orderContactStatus.textContent = "Pedido preparado. Confirmá el envío en WhatsApp.";
 		}
 	});
 	document.addEventListener("gad:cart-change", refresh);
@@ -329,7 +323,7 @@ export function initCartPage() {
 				if (!/^\d{8,15}$/.test(phone)) throw new TypeError("pedidos.json debe incluir un teléfono válido en telefono_pedidos.");
 				orderPhone = phone;
 				whatsappButton.disabled = false;
-				if (orderContactStatus) orderContactStatus.textContent = "El pedido y su orden de compra se envían por WhatsApp.";
+				if (orderContactStatus) orderContactStatus.textContent = "El pedido se enviará por WhatsApp.";
 			})
 			.catch((error) => {
 				console.error("No se pudo configurar el teléfono para pedidos:", error);
@@ -351,9 +345,10 @@ document.addEventListener("click", (event) => {
 	} catch {
 		added = false;
 	}
+	if (added) animateProductToCart(button);
 	const toast = document.querySelector("[data-toast]");
 	if (toast) {
-		toast.textContent = added ? "Producto agregado al pedido" : "No se pudo agregar: revisá el producto y su precio.";
+		toast.textContent = added ? "¡Agregado al carrito! 🍦" : "No se pudo agregar: revisá el producto y su precio.";
 		toast.classList.add("is-visible");
 		window.setTimeout(() => toast.classList.remove("is-visible"), 2600);
 	}

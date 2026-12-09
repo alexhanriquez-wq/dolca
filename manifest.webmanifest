@@ -1,0 +1,20 @@
+{
+	"id": "./",
+	"name": "Dolca Heladería",
+	"short_name": "Dolca",
+	"description": "Elegí tus sabores favoritos en Dolca.",
+	"lang": "es-AR",
+	"start_url": "./index.html",
+	"scope": "./",
+	"display": "standalone",
+	"background_color": "#f4ede2",
+	"theme_color": "#4a2d24",
+	"icons": [
+		{
+			"src": "./assets/logo.svg",
+			"sizes": "192x192 512x512",
+			"type": "image/svg+xml",
+			"purpose": "any maskable"
+		}
+	]
+}

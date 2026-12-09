@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="description" content="Promociones de Dolca, tu heladería de barrio.">
+	<meta name="theme-color" content="#4a2d24">
+	<title>Promociones | Dolca</title>
+	<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+	<link rel="manifest" href="manifest.webmanifest">
+	<meta name="apple-mobile-web-app-capable" content="yes">
+	<meta name="apple-mobile-web-app-status-bar-style" content="default">
+	<link rel="stylesheet" href="css/style.css">
+	<link rel="stylesheet" href="css/responsive.css">
+	<script type="module" src="js/catalog-page.js"></script>
+	<script type="module" src="js/contact.js"></script>
+	<script type="module" src="js/pwa.js"></script>
+</head>
+<body data-page="offers">
+	<a class="skip-link" href="#contenido">Ir al contenido</a>
+	<div class="announcement-bar"><p>Tu heladería de confianza <span aria-hidden="true">·</span> Un gusto cerca tuyo</p><a href="contacto.html">Horarios y ubicación <span aria-hidden="true">→</span></a></div>
+	<header class="site-header">
+		<div class="header-main wrap">
+			<a class="brand" href="index.html" aria-label="Dolca, inicio"><img src="assets/logo.svg" width="48" height="48" alt=""><span class="brand-copy"><strong data-business-name>Dolca</strong><span>HELADERÍA</span></span></a>
+			<form class="search-form" action="productos.html" role="search"><label class="visually-hidden" for="offer-search-input">Buscar productos</label><span class="search-icon" aria-hidden="true">🔍</span><input id="offer-search-input" name="q" type="search" placeholder="¿Qué estás buscando?" autocomplete="off"><button type="submit">Buscar</button></form>
+			<a class="cart-link" href="carrito.html" aria-label="Ir al carrito, 0 artículos"><span class="cart-icon" aria-hidden="true">🛒</span><span class="cart-label">Mi carrito</span><span class="cart-count" data-cart-count aria-live="polite">0</span></a>
+		</div>
+		<nav class="main-nav" aria-label="Navegación principal"><div class="wrap nav-inner"><a href="index.html">Inicio</a><a href="productos.html">Productos</a><a class="nav-active" href="ofertas.html" aria-current="page">Ofertas</a><a href="contacto.html">Contacto</a><span class="nav-location"><span aria-hidden="true">📍</span> Campo Largo, Chaco</span></div></nav>
+	</header>
+	<main id="contenido">
+		<section class="inner-hero offer-page-hero"><div class="wrap"><p class="eyebrow">PROMOCIONES DOLCA</p><h1>Un gustito especial te espera.</h1><p>Descubrí nuestras promociones y elegí algo rico para disfrutar.</p></div></section>
+		<section class="catalog-area offer-catalog"><div class="wrap"><div class="catalog-heading"><div><p class="eyebrow">SELECCIÓN</p><h2>Precios especiales</h2></div><p class="demo-notice"><span aria-hidden="true">ⓘ</span> Precios sujetos a disponibilidad y confirmación.</p></div><p class="catalog-source-notice" data-catalog-source data-state="loading" role="status" aria-live="polite">Cargando el catálogo local…</p><p class="results-message" data-results-message aria-live="polite"></p><div class="product-grid" data-product-grid aria-live="polite"></div></div></section>
+		<section class="offer-band"><div class="wrap offer-content"><div class="offer-mark" aria-hidden="true">%</div><div class="offer-copy"><p class="eyebrow">UN GUSTO MÁS CERCA</p><h2>Elegí tu próximo favorito.</h2><p>Recorré nuestros sabores y prepará tu pedido para disfrutar en casa o compartir.</p></div><a class="button button-dark" href="productos.html">Ver sabores <span aria-hidden="true">→</span></a></div></section>
+	</main>
+	<footer class="site-footer"><div class="wrap footer-main"><div class="footer-brand-block"><a class="brand brand-footer" href="index.html"><img src="assets/logo.svg" width="48" height="48" alt=""><span class="brand-copy"><strong data-business-name>Dolca</strong><span>HELADERÍA</span></span></a><p>Un gusto para cada momento<br><span data-contact-footer-address>Dirección del local</span></p></div><div class="footer-column"><h2>Explorá</h2><a href="index.html">Inicio</a><a href="productos.html">Productos</a><a href="ofertas.html">Ofertas</a><a href="contacto.html">Contacto</a></div><div class="footer-column"><h2>Visitanos</h2><p data-contact-footer-address>Dirección</p><p data-contact-footer-hours>Horarios</p></div></div><div class="footer-bottom"><div class="wrap"><span>© <span data-current-year>2026</span> <span data-business-name>Dolca</span></span><span>Precios y disponibilidad sujetos a confirmación.</span><span class="pymes-promo">Sitio creado con Pymes. ¿Necesitás alojar tu página para tu negocio? <a href="https://pymes.uno" target="_blank" rel="noopener noreferrer">Conocé pymes.uno</a>.</span></div></div></footer>
+	<div class="toast" role="status" aria-live="polite" data-toast></div>
+</body>
+</html>

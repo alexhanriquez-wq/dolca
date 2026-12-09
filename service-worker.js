@@ -1,4 +1,4 @@
-const CACHE_NAME = "dolca-minimal-v6";
+const CACHE_NAME = "dolca-minimal-v12";
 const APP_FILES = [
 	"index.html",
 	"productos.html",
@@ -8,6 +8,7 @@ const APP_FILES = [
 	"pages/admin.html",
 	"manifest.webmanifest",
 	"assets/logo.svg",
+	"assets/helado-hero.svg",
 	"css/style.css",
 	"css/responsive.css",
 	"css/minimal.css",

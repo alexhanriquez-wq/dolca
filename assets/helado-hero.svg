@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="520" viewBox="0 0 720 520">
+  <defs>
+    <linearGradient id="cone" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f8d4e4"/>
+      <stop offset="1" stop-color="#d887ad"/>
+    </linearGradient>
+    <clipPath id="cone-shape">
+      <path d="M248 259h224L360 477z"/>
+    </clipPath>
+    <style>
+      .scoop-stack {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: scoop-float 3.8s ease-in-out infinite;
+      }
+      .sparkle {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: sparkle 1.8s ease-in-out infinite;
+      }
+      .melt-drip {
+        transform-box: fill-box;
+        transform-origin: top;
+        animation: melt-drip 2.4s ease-in-out infinite;
+      }
+      .melt-drip--two { animation-delay: .55s; }
+      .melt-drip--three { animation-delay: 1s; }
+      .sparkle:nth-of-type(2) { animation-delay: .45s; }
+      .sparkle:nth-of-type(3) { animation-delay: .9s; }
+      @keyframes scoop-float {
+        0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
+        50% { transform: translateY(-7px) rotate(-1deg) scale(1.025); }
+      }
+      @keyframes sparkle {
+        0%, 100% { opacity: .2; transform: scale(.72); }
+        50% { opacity: 1; transform: scale(1.35); }
+      }
+      @keyframes melt-drip {
+        0%, 100% { transform: scaleY(.55); }
+        48% { transform: scaleY(1.65); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .scoop-stack, .sparkle, .melt-drip { animation: none; }
+      }
+    </style>
+  </defs>
+  <path class="sparkle" d="m140 206 8 18 18 8-18 8-8 18-8-18-18-8 18-8z" fill="#fff7fb"/>
+  <path class="sparkle" d="m575 143 6 14 14 6-14 6-6 14-6-14-14-6 14-6z" fill="#fff7fb"/>
+  <path class="sparkle" d="m553 329 5 12 12 5-12 5-5 12-5-12-12-5 12-5z" fill="#fff7fb"/>
+  <ellipse cx="360" cy="467" rx="123" ry="17" fill="#8f285d" opacity=".16"/>
+  <path d="M248 259h224L360 477z" fill="url(#cone)"/>
+  <g clip-path="url(#cone-shape)" fill="none" stroke="#b75b83" stroke-linecap="round" stroke-width="5" opacity=".46">
+    <path d="m248 271 183 183M277 253l183 183M306 245l170 170M335 245l141 141M364 245l112 112M393 245l83 83M422 245l54 54"/>
+    <path d="m472 271-183 183M443 253 260 436M414 245 244 415M385 245 244 386M356 245 244 357M327 245l-83 83M298 245l-54 54"/>
+  </g>
+  <rect x="242" y="254" width="236" height="21" rx="10" fill="#fff0f6"/>
+  <g class="scoop-stack">
+    <path d="M254 262c-34-12-55-41-55-77 0-43 32-78 75-82 14-47 57-79 108-79 52 0 96 34 109 81 39 8 68 42 68 83 0 37-24 67-58 78l-22 22H278z" fill="#e9579d"/>
+    <path d="M268 187c-28-9-47-33-47-63 0-37 29-67 66-68 12-35 45-59 83-59 40 0 73 25 84 61 30 7 52 33 52 64 0 30-20 55-48 64l-16 20H283z" fill="#fff3f8"/>
+    <g fill="#fff3f8">
+      <path class="melt-drip" d="M295 190c3 12-4 17-4 26 0 8 4 12 9 12s9-4 9-12c0-9-7-14-4-26z"/>
+      <path class="melt-drip melt-drip--two" d="M406 204c2 10-4 14-4 21 0 7 3 10 8 10s8-3 8-10c0-7-6-11-4-21z"/>
+      <path class="melt-drip melt-drip--three" d="M350 211c2 8-3 11-3 17 0 6 3 8 6 8s6-2 6-8c0-6-5-9-3-17z"/>
+    </g>
+    <path d="M293 91c15-37 52-63 95-63 37 0 70 20 87 51-18-10-37-15-57-15-39 0-73 21-91 53-11-7-23-15-34-26Z" fill="#f7c3da"/>
+    <path d="M307 111c12-18 32-28 54-28" fill="none" stroke="#fff" stroke-linecap="round" stroke-width="9" opacity=".8"/>
+    <g fill="#b92870">
+      <circle cx="285" cy="145" r="5"/>
+      <circle cx="326" cy="123" r="4"/>
+      <circle cx="406" cy="105" r="5"/>
+      <circle cx="443" cy="144" r="4"/>
+      <circle cx="375" cy="154" r="4"/>
+    </g>
+    <path d="m359 37 3 12 12 3-12 3-3 12-3-12-12-3 12-3z" fill="#f8bfd7"/>
+  </g>
+</svg>

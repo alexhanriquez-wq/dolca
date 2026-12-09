@@ -2,7 +2,7 @@
 
 Plantilla para crear la página web de un comercio que se actualiza desde **Pymes Lite** (menú **Tienda web**).
 
-- **Diseño y textos:** variante minimalista de Dolca, con tipografía gruesa, fondo fucsia oscuro y tonos rosas coordinados. Incluye tarjetas redondeadas, microanimaciones y una animación al agregar productos al carrito.
+- **Diseño y textos:** variante minimalista de Dolca, con tipografía gruesa, fondo fucsia oscuro y tonos rosas coordinados. Incluye una ilustración vectorial animada en la portada, diseño adaptado a celulares, tarjetas redondeadas y animación al agregar productos al carrito.
 - **Lógica:** la de la web de referencia de Pymes (`pymes/JS`), que entiende todo lo que publica Pymes Lite.
 - **Identidad:** Dolca, heladería de barrio.
 

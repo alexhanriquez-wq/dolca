@@ -1,44 +1,4 @@
 {
-  "1001": {
-    "codigo_barras": "1001",
-    "nombre": "Helado de muestra",
-    "categoria": "Helados",
-    "imagen": "",
-    "descripcion": "Sabor de muestra. Reemplazá este producto al publicar el catálogo de Dolca.",
-    "oferta": false,
-    "destacado": true,
-    "precio_minorista": 1500.0,
-    "precio_mayorista": 1300.0,
-    "cantidad_mayorista": 6,
-    "publicado": true
-  },
-  "1002": {
-    "codigo_barras": "1002",
-    "nombre": "Helado en promoción",
-    "categoria": "Helados",
-    "imagen": "",
-    "descripcion": "",
-    "oferta": true,
-    "destacado": true,
-    "precio_minorista": 2800.0,
-    "precio_oferta": 2400.0,
-    "precio_anterior": 2800.0,
-    "precio_mayorista": null,
-    "publicado": true
-  },
-  "1003": {
-    "codigo_barras": "1003",
-    "nombre": "Helado a granel",
-    "categoria": "Helados",
-    "imagen": "",
-    "descripcion": "",
-    "presentacion": "Por kg",
-    "oferta": false,
-    "destacado": false,
-    "precio_minorista": 9500.0,
-    "precio_mayorista": null,
-    "publicado": true
-  },
   "P0045": {
     "codigo_barras": "P0045",
     "nombre": "Ades Anana 1L",

@@ -198,7 +198,7 @@
     "imagen": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTlGJy39pvqg7sFQwjvWLxtIC_k2IwUq0KAyNzzrSdEkRfnUneB53H5Z7fH&s=10",
     "descripcion": "",
     "oferta": false,
-    "destacado": false,
+    "destacado": true,
     "precio_minorista": 2000.0,
     "precio_mayorista": null,
     "publicado": true
@@ -246,7 +246,7 @@
     "imagen": "http://dcdn-us.mitiendanube.com/stores/001/381/681/products/1-1-kg-telgopor-con-tapa-7149d79a31d183c9b717310080776074-640-0.jpg",
     "descripcion": "",
     "oferta": false,
-    "destacado": false,
+    "destacado": true,
     "precio_minorista": 10000.0,
     "precio_mayorista": null,
     "publicado": true
@@ -258,7 +258,7 @@
     "imagen": "http://acdn.mitiendanube.com/stores/001/178/413/products/pote-helado-1-2-a521715f0f27516ced17149993724165-640-0.png",
     "descripcion": "",
     "oferta": false,
-    "destacado": false,
+    "destacado": true,
     "precio_minorista": 6000.0,
     "precio_mayorista": null,
     "publicado": true
@@ -270,7 +270,7 @@
     "imagen": "https://http2.mlstatic.com/D_NQ_NP_960968-MLA80255734290_112024-O.webp",
     "descripcion": "",
     "oferta": false,
-    "destacado": false,
+    "destacado": true,
     "precio_minorista": 4000.0,
     "precio_mayorista": null,
     "publicado": true
@@ -378,7 +378,7 @@
     "imagen": "https://st2.depositphotos.com/7579034/11889/i/450/depositphotos_118894576-stock-photo-fila-di-ghiaccioli.jpg",
     "descripcion": "",
     "oferta": false,
-    "destacado": false,
+    "destacado": true,
     "precio_minorista": 500.0,
     "precio_mayorista": null,
     "publicado": true
@@ -390,7 +390,7 @@
     "imagen": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRS8Q8nM2RhvXon8-Q9SYPCWLKk3dx2i_dtdymWOT-1fQ&s=10",
     "descripcion": "",
     "oferta": false,
-    "destacado": false,
+    "destacado": true,
     "precio_minorista": 1000.0,
     "precio_mayorista": null,
     "publicado": true
@@ -402,7 +402,7 @@
     "imagen": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSTOGDuv6VGx7Cqx22EVznD3h3vHTbWzf11cYQJCQEQ9WSOkm4Xj6WqwT5D&s=10",
     "descripcion": "",
     "oferta": false,
-    "destacado": false,
+    "destacado": true,
     "precio_minorista": 800.0,
     "precio_mayorista": null,
     "publicado": true
@@ -414,7 +414,7 @@
     "imagen": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRk67zfAQ_PcQ0O-mGcaQ6pe0CN2FymVH1AmsNHEKUncA&s=10",
     "descripcion": "",
     "oferta": false,
-    "destacado": false,
+    "destacado": true,
     "precio_minorista": 1000.0,
     "precio_mayorista": null,
     "publicado": true
@@ -426,7 +426,7 @@
     "imagen": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR5QzD96MjSR2jvgFMwA0UEKHOXhE7qko5h7tGpALQgZg&s=10",
     "descripcion": "",
     "oferta": false,
-    "destacado": false,
+    "destacado": true,
     "precio_minorista": 1000.0,
     "precio_mayorista": null,
     "publicado": true

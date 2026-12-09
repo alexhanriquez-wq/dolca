@@ -313,7 +313,7 @@ export function initCartPage() {
 	});
 	refresh();
 	if (whatsappButton) {
-		fetch(new URL("pedidos.json", root), { cache: "no-store" })
+		fetch(new URL("pedidos.json", root))
 			.then((response) => {
 				if (!response.ok) throw new Error(`No se pudo cargar pedidos.json (HTTP ${response.status}).`);
 				return response.json();

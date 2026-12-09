@@ -50,7 +50,7 @@ export function optimizeImageUrl(url, width = 720) {
 }
 
 async function fetchCatalogFile(url) {
-	const response = await fetch(url, { cache: "no-store" });
+	const response = await fetch(url);
 	if (!response.ok) throw new Error(`No se pudo cargar ${url.pathname.split("/").pop()} (HTTP ${response.status}).`);
 	return response.json();
 }

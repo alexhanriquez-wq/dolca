@@ -29,12 +29,14 @@ Los archivos JSON incluidos en esta copia son una instantánea del sitio publica
    - `manifest.webmanifest` → `name`, `short_name` y `description`.
    - `assets/logo.svg` → el logo del comercio (cuadrado). Si es PNG, actualizá también las referencias en los `.html`, el `manifest` y el `service-worker.js`.
    - Colores: las variables de `:root` al principio de `css/style.css` (`--violet`, `--violet-deep`, `--violet-mid`…) y el `theme-color` de los `.html` y del `manifest`.
-   - `service-worker.js` → cambiá `CACHE_NAME` (por ejemplo `almacen-don-pedro-v1`) y subí el número cada vez que cambies archivos del sitio.
-3. Subí la carpeta a un repositorio nuevo de GitHub y activá GitHub Pages (Settings → Pages → rama `main`, carpeta raíz).
+   - El versionado de recursos y la caché del service worker se generan automáticamente a partir del commit que se publica; no hace falta cambiar números de versión a mano.
+3. Subí la carpeta a un repositorio nuevo de GitHub. En Settings → Pages, elegí **GitHub Actions** como fuente. El workflow `.github/workflows/pages.yml` prepara y publica el sitio cada vez que se actualiza la rama `main`.
 4. Armá el archivo de conexión con el **Configurador web** (`ConfiguradorWebPymes.exe`): el repositorio, la rama, el archivo `productos.json` (raíz), el token y Cloudinary. Exportalo y en la PC del negocio importalo en Pymes Lite (Ajustes → Importar configuración de la página web).
 5. Desde Pymes Lite: cargá **Contacto y horarios** (incluido el WhatsApp de pedidos) y **Publicá** el catálogo. Para quitar productos de muestra que ya estén publicados, despublicalos o eliminalos antes de volver a publicar.
 
 Mientras `pedidos.json` no tenga un teléfono válido, el carrito avisa que no puede enviar el pedido.
+
+El proceso de publicación agrega huellas de contenido a las referencias de CSS, JavaScript, módulos, manifest, imágenes locales y archivos JSON. Solo cambia la URL de un recurso cuando cambia su contenido; el catálogo nuevo recibe siempre una URL distinta. Las páginas se revalidan al navegar, mientras los recursos sin cambios conservan su caché. El service worker comprueba actualizaciones al cargar, mantiene modo sin conexión y elimina solo las cachés antiguas de esta instalación.
 
 ## Probar en la PC
 

@@ -116,7 +116,7 @@ function renderContact(data) {
 	if (status) status.hidden = true;
 }
 
-fetch(new URL("contacto.json", root), { cache: "no-store" })
+fetch(new URL("contacto.json", root))
 	.then((response) => {
 		if (!response.ok) throw new Error(`No se pudo cargar contacto.json (HTTP ${response.status}).`);
 		return response.json();

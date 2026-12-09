@@ -1,16 +1,72 @@
 {
-  "telefono_contacto": "",
-  "email": "",
-  "direccion": "",
+  "telefono_contacto": "5493731558574",
+  "email": "alex.hanriquez@gmail.com",
+  "direccion": "Av Principal, Acceso wladimiro dworak (frente al Hospital)",
   "localidad": "Campo Largo, Chaco",
-  "google_maps_url": "",
+  "google_maps_url": "https://maps.app.goo.gl/HjdXh5ma5kv8tebz9",
   "horarios": {
-    "lunes": { "abierto": true, "intervalos": [ { "desde": "08:00", "hasta": "12:30" }, { "desde": "16:30", "hasta": "20:30" } ] },
-    "martes": { "abierto": true, "intervalos": [ { "desde": "08:00", "hasta": "12:30" }, { "desde": "16:30", "hasta": "20:30" } ] },
-    "miercoles": { "abierto": true, "intervalos": [ { "desde": "08:00", "hasta": "12:30" }, { "desde": "16:30", "hasta": "20:30" } ] },
-    "jueves": { "abierto": true, "intervalos": [ { "desde": "08:00", "hasta": "12:30" }, { "desde": "16:30", "hasta": "20:30" } ] },
-    "viernes": { "abierto": true, "intervalos": [ { "desde": "08:00", "hasta": "12:30" }, { "desde": "16:30", "hasta": "20:30" } ] },
-    "sabado": { "abierto": true, "intervalos": [ { "desde": "08:00", "hasta": "13:00" } ] },
-    "domingo": { "abierto": false, "intervalos": [] }
+    "lunes": {
+      "abierto": true,
+      "intervalos": [
+        {
+          "desde": "08:00",
+          "hasta": "00:00"
+        }
+      ]
+    },
+    "martes": {
+      "abierto": true,
+      "intervalos": [
+        {
+          "desde": "08:00",
+          "hasta": "00:00"
+        }
+      ]
+    },
+    "miercoles": {
+      "abierto": true,
+      "intervalos": [
+        {
+          "desde": "08:00",
+          "hasta": "00:00"
+        }
+      ]
+    },
+    "jueves": {
+      "abierto": true,
+      "intervalos": [
+        {
+          "desde": "08:00",
+          "hasta": "00:00"
+        }
+      ]
+    },
+    "viernes": {
+      "abierto": true,
+      "intervalos": [
+        {
+          "desde": "08:00",
+          "hasta": "00:00"
+        }
+      ]
+    },
+    "sabado": {
+      "abierto": true,
+      "intervalos": [
+        {
+          "desde": "10:00",
+          "hasta": "02:00"
+        }
+      ]
+    },
+    "domingo": {
+      "abierto": true,
+      "intervalos": [
+        {
+          "desde": "10:00",
+          "hasta": "02:00"
+        }
+      ]
+    }
   }
 }
